@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Coffee BI</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="login-bg">
+    <div class="login-container">
+        <div class="login-header">
+            <h2>☕ Coffee BI Portal</h2>
+            <p>Masuk untuk melihat performa bisnis</p>
+        </div>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Masukkan username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="••••••" required>
+            </div>
+            <button type="submit" class="btn-login">MASUK DASHBOARD</button>
+        </form>
+        <div class="footer-login">
+            <p> 2025 Coffee Analytics Team</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('errorMessage');
+            
+            try {
+                // Mengambil data pengguna dari file JSON
+                const response = await fetch('users.json');
+                if (!response.ok) {
+                    throw new Error('Gagal memuat data pengguna');
+                }
+                
+                const data = await response.json();
+                const user = data.users.find(u => u.username === username && u.password === password);
+                
+                if (user) {
+                    // Simpan informasi user di sessionStorage
+                    sessionStorage.setItem('currentUser', JSON.stringify({
+                        id: user.id,
+                        name: user.name,
+                        username: user.username
+                    }));
+                    
+                    // Redirect ke halaman dashboard
+                    window.location.href = 'dashboard.html';
+                } else {
+                    alert('Username atau password salah. Silakan coba lagi.');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Terjadi kesalahan. Silakan coba lagi nanti.');
+            }
+        });
+    </script>
+</body>
+</html>
