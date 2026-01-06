@@ -1,8 +1,8 @@
 // Konfigurasi Link Cognos Anda
 const dashboardLinks = {
-    EXECUTIVE: "https://ap1.ca.analytics.ibm.com/bi/?perspective=dashboard&pathRef=.my_folders%2FFinal%2BProject&closeWindowOnLastView=true&ui_appbar=false&ui_navbar=false&shareMode=embedded&action=view&mode=dashboard&subView=model0000019b7358773d_00000001&nav_filter=true",
-    BUNDLE: "https://ap1.ca.analytics.ibm.com/bi/?perspective=dashboard&pathRef=.my_folders%2FFinal%2BProject&closeWindowOnLastView=true&ui_appbar=false&ui_navbar=false&shareMode=embedded&action=view&mode=dashboard&subView=model0000019b79ebc857_00000000&nav_filter=true",
-    OPS: "https://ap1.ca.analytics.ibm.com/bi/?perspective=dashboard&pathRef=.my_folders%2FFinal%2BProject&closeWindowOnLastView=true&ui_appbar=false&ui_navbar=false&shareMode=embedded&action=view&mode=dashboard&subView=model0000019b7a26d71f_00000000&nav_filter=true"
+    EXECUTIVE: "https://ap1.ca.analytics.ibm.com/bi/?perspective=dashboard&pathRef=.public_folders%2FFP%2BBI%2FFinal%2BProject&closeWindowOnLastView=true&ui_appbar=false&ui_navbar=false&shareMode=embedded&action=view&mode=dashboard&subView=model0000019b7358773d_00000004&nav_filter=true",
+    BUNDLE: "https://ap1.ca.analytics.ibm.com/bi/?perspective=dashboard&pathRef=.public_folders%2FFP%2BBI%2FFinal%2BProject&closeWindowOnLastView=true&ui_appbar=false&ui_navbar=false&shareMode=embedded&action=view&mode=dashboard&subView=model0000019b79ebc857_00000000&nav_filter=true",
+    OPS: "https://ap1.ca.analytics.ibm.com/bi/?perspective=dashboard&pathRef=.public_folders%2FFP%2BBI%2FFinal%2BProject&closeWindowOnLastView=true&ui_appbar=false&ui_navbar=false&shareMode=embedded&action=view&mode=dashboard&subView=model0000019b7a26d71f_00000000&nav_filter=true"
 };
 
 // Page titles for each dashboard type
